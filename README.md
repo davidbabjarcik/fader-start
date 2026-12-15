@@ -282,3 +282,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1   # .exe + zip v dist\
 ## Licencia
 
 MIT, pozri [LICENSE](LICENSE). Logo Rádia9 patrí Rádiu9 a nespadá pod túto licenciu.
+
+---
+
+<p align="center"><sub>Made by <b>Lampa</b> for <b>Radio9</b> 2026</sub></p>
