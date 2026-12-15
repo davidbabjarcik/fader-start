@@ -93,6 +93,7 @@ class TrayApp:
             pystray.MenuItem("Upraviť config.json", self._open_config),
             pystray.MenuItem("Znovu načítať config", self._reload),
             pystray.Menu.SEPARATOR,
+            pystray.MenuItem("Made by Lampa for Radio9 2026", None, enabled=False),
             pystray.MenuItem(f"Koniec (Fader Start {__version__})", self._quit),
         ]
         return pystray.Menu(*items)

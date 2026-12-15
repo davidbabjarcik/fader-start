@@ -50,7 +50,7 @@ def run(cfg: Config, simulate: bool = False) -> int:
     print(" Vytiahni fader a stlač ON – má sa rozsvietiť práve ten IO nižšie:")
     for io in range(8):
         print(f"   IO{io}: {labels.get(io, '(nepoužité)')}")
-    print(" Koniec: Ctrl+C")
+    print(" Koniec: Ctrl+C                          Made by Lampa for Radio9 2026")
     print("-" * 70)
 
     def on_io(io: int, a: int, b: int) -> None:
