@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Rádio 9" width="320">
+  <img src="assets/banner.png" alt="Rádio 9" width="640">
 </p>
 
 <h1 align="center">Fader Start</h1>
@@ -21,11 +21,6 @@ Stiahni fader alebo vypni ON a deck sa zastaví. Pre 4 decky, bez klávesov, cez
  START / STOP                                (ikona v tray)                      Deck A–D
 ```
 
-<p align="center">
-  <img src="docs/img/pult-remotes.jpg" alt="Zadná strana pultu Sonifex S2 – konektory REMOTES" width="640"><br>
-  <em>Zadná strana pultu: každý modul má vzadu D-sub 9 konektor <b>REMOTES</b>. Vľavo od stredu je už zapojený konektor.</em>
-</p>
-
 ## 2. Čo treba kúpiť / mať
 
 | Počet | Položka | Poznámka |
@@ -39,11 +34,6 @@ Stiahni fader alebo vypni ON a deck sa zastaví. Pre 4 decky, bez klávesov, cez
 | 1 | PC s Windows 10/11, **Traktor Pro**, zvuková karta s aspoň 4 stereo výstupmi | každý deck má vlastný výstup do vlastného kanála pultu |
 
 > Aj keď sa Numato predáva aj ako verzia „s analógovými vstupmi“, appka používa iba digitálne čítanie IO0–IO7.
-
-<p align="center">
-  <img src="docs/img/numato-usbgpio8.jpg" alt="Numato USBGPIO8" width="360"><br>
-  <em>Numato USBGPIO8: svorkovnica IO0…IO7 + GND, vľavo dole 6-pinová lišta s GND a VDD.</em>
-</p>
 
 ## 3. Zapojenie
 
@@ -274,8 +264,7 @@ Aby sa štúdio rozbehlo samo po zapnutí PC:
 
 ## 8. Screenshoty a ďalšie
 
-- Fotky hardvéru sú vyššie v krokoch 1 a 2.
-- Screenshoty ikony v tray, testovacieho režimu, *Output Routing* a *Controller Manager* sa doplnia po prvom nasadení v štúdiu (priečinok `docs/img/`).
+- Fotky a screenshoty ikony v tray, testovacieho režimu, *Output Routing* a *Controller Manager* sa doplnia po prvom nasadení v štúdiu (priečinok `docs/img/`).
 - História zmien: [CHANGELOG.md](CHANGELOG.md).
 
 ## Pre vývojárov

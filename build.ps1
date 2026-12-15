@@ -16,7 +16,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Testy zlyhali, nebalím.' }
 $common = @('--noconfirm', '--clean', '--onefile', '--icon', 'assets\icon.ico',
     '--add-data', 'assets\icon.png;assets',
     '--hidden-import', 'mido.backends.rtmidi', '--hidden-import', 'pystray._win32',
-    '--collect-all', 'rtmidi')
+    '--collect-all', 'rtmidi',
+    '--exclude-module', 'numpy', '--exclude-module', 'tkinter')
 
 python -m PyInstaller @common --windowed --name FaderStart run_tray.py
 if ($LASTEXITCODE -ne 0) { throw 'Build FaderStart.exe zlyhal.' }
