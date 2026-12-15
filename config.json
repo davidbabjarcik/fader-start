@@ -8,6 +8,7 @@
     "port_name": "FaderStart",
     "channel": 1
   },
+  "active_level": "low",
   "polling_ms": 30,
   "debounce_ms": 80,
   "traktor": {

@@ -13,7 +13,7 @@ _width = 0
 
 
 def _render(bits: list[int]) -> str:
-    # [#] = vstup je v 0 (optočlen zopnutý), [ ] = vstup je v 1 (pull-up)
+    # [#] = vstup je AKTÍVNY (pri active_level "low" je to 0 V), [ ] = pokoj (pull-up)
     return "  ".join(f"IO{i} [{'#' if b == 0 else ' '}]" for i, b in enumerate(bits))
 
 
@@ -46,7 +46,8 @@ def run(cfg: Config, simulate: bool = False) -> int:
     print("=" * 70)
     print(" Fader Start – TESTOVACÍ REŽIM (MIDI sa neposiela, Traktor sa nespúšťa)")
     print("=" * 70)
-    print(" [#] = vstup je v 0 (optočlen zopnutý)    [ ] = vstup je v 1")
+    lvl = "0 V / log. 0" if cfg.active_level == "low" else "log. 1"
+    print(f" [#] = vstup AKTÍVNY ({lvl}, active_level \"{cfg.active_level}\")    [ ] = pokoj")
     print(" Vytiahni fader a stlač ON – má sa rozsvietiť práve ten IO nižšie:")
     for io in range(8):
         print(f"   IO{io}: {labels.get(io, '(nepoužité)')}")

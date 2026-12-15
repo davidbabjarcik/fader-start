@@ -37,6 +37,18 @@ Stiahni fader alebo vypni ON a deck sa zastaví. Pre 4 decky, bez klávesov, cez
 
 ## 3. Zapojenie
 
+### 3.0 Pred prvým zapojením: zmeraj napätie (nepreskakuj)
+
+Numato má 5 V TTL vstupy. **Záporné napätie alebo viac ako 5 V na vstupe ho môže zničiť.** Údaje v tejto príručke vychádzajú z manuálu Sonifexu (pin 1 a 3 sú kolektory optočlenov, pin 2 spoločný emitor), no skutočný pult si over multimetrom skôr, než k nemu Numato pripojíš:
+
+1. Nastav multimeter na jednosmerné napätie (DC V). Čierny hrot na **pin 2**, červený postupne na **pin 1** a **pin 3**.
+2. Odmeraj v pokoji (fader dole) aj pri vytiahnutom fadere so zapnutým ON.
+3. Zapíš si hodnoty (pokoj / fader hore + ON) pre pin 1 aj pin 3.
+4. Podľa výsledku:
+   - **Nameráš približne 0 V alebo nestabilné hodnoty bez jasného napätia:** je to otvorený kolektor optočlenu, ako udáva manuál. Zapoj podľa schémy nižšie s pull-upmi.
+   - **Nameráš jasný logický signál 0 až 5 V:** pripojiť sa dá priamo. Ak je zopnutie **vyššia úroveň**, nastav v `config.json` `"active_level": "high"`.
+   - **Nameráš záporné napätie (napr. −5 V) alebo viac ako 5 V:** **Numato nepripájaj.** Treba prevod úrovní (delič, optočlen alebo tranzistor) a zapojenie najprv rozmyslieť.
+
 ### 3.1 Tabuľka 4 kanálov
 
 | Kanál pultu | Deck v Traktore | D9 pin START | D9 pin STOP | D9 pin spoločný | Numato: START | Numato: STOP | MIDI CC |
@@ -154,7 +166,8 @@ Appka hľadá Numato sama podľa USB identifikátora (VID `0x2A19`), takže čí
 | `numato.port` | `"auto"` = nájde sám podľa VID, alebo napr. `"COM5"` |
 | `midi.port_name` | musí zodpovedať názvu v loopMIDI (`FaderStart`) |
 | `midi.channel` | MIDI kanál 1–16 |
-| `polling_ms` | ako často sa čítajú IO (predvolene 30 ms) |
+| `active_level` | `"low"` (predvolene): zopnutie = 0 V (optočlen so stiahnutím na GND). `"high"`: zopnutie = vyššia úroveň (ak to ukáže meranie v 3.0) |
+| `polling_ms` | ako často sa čítajú IO (predvolene 30 ms, najmenej 5 ms). Ak by bol impulz STOP kratší ako ~30 ms, zníž ho |
 | `debounce_ms` | ignoruje odskoky kratšie ako táto doba (predvolene 80 ms) |
 | `traktor.exe` | cesta k `Traktor.exe` (viď krok 6), `""` = Traktor nespúšťať |
 | `channels[]` | pre každý kanál: `name`, `enabled`, `deck`, `start_io`, `stop_io`, `midi_cc` |

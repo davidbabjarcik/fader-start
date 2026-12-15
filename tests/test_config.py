@@ -51,3 +51,13 @@ def test_bad_deck_and_io_range():
     d["channels"][0]["start_io"] = 9
     with pytest.raises(config.ConfigError):
         config.parse(d)
+
+
+def test_active_level():
+    assert config.parse(base()).active_level == "low"
+    d = base()
+    d["active_level"] = "HIGH"
+    assert config.parse(d).active_level == "high"
+    d["active_level"] = "plus5"
+    with pytest.raises(config.ConfigError, match="active_level"):
+        config.parse(d)

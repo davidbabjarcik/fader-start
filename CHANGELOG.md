@@ -2,6 +2,13 @@
 
 Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/).
 
+## [Nevydané]
+
+### Pridané
+- Voľba `active_level` (`"low"` / `"high"`) v `config.json` pre signály s aktívnou vysokou úrovňou.
+- README: krok „zmeraj napätie pred zapojením“ (ochrana vstupov Numata pred záporným alebo príliš vysokým napätím).
+- Podpis „Made by Lampa for Radio9 2026“ v README, menu pri ikone a testovacom režime.
+
 ## [0.1.0] – 2026-12-15
 
 Prvé vydanie. Otestované na simulovanom Numate a v unit testoch, **na reálnom hardvéri (Numato, pult Sonifex S2, Traktor) ešte nie**.

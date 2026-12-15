@@ -66,3 +66,14 @@ def test_no_midi_port_does_not_crash_and_does_not_mark_playing():
     r._process(bits(), 0.0)
     r._process(bits(0), 0.1)
     assert r.decks["A"] is False
+
+
+def test_active_high_inverts_signal():
+    cfg = config.load(ROOT / "config.json")
+    cfg.active_level = "high"
+    r = Runner(cfg, send_midi=True)
+    r._midi = RecMidi()
+    idle = [0] * 8                           # pri "high" je pokoj 0 a zopnutie 1
+    r._process(idle, 0.0)
+    r._process([1] + [0] * 7, 0.1)           # IO0 -> aktívne = Deck A START
+    assert r._midi.sent == [(20, CC_PLAY)]

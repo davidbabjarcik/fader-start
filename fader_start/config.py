@@ -28,6 +28,7 @@ class Config:
     baudrate: int = 115200
     midi_port_name: str = "FaderStart"
     midi_channel: int = 1  # 1-16
+    active_level: str = "low"  # "low" = zopnutie je 0 V (optočlen), "high" = zopnutie je 1
     polling_ms: int = 30
     debounce_ms: int = 80
     traktor_exe: str = ""
@@ -60,6 +61,13 @@ def _int(value, what: str, lo: int, hi: int) -> int:
     return n
 
 
+def _level(value) -> str:
+    v = str(value).strip().lower()
+    if v not in ("low", "high"):
+        raise ConfigError(f"active_level: musí byť \"low\" alebo \"high\" (je „{value}“).")
+    return v
+
+
 def parse(data: dict) -> Config:
     numato = data.get("numato", {})
     midi = data.get("midi", {})
@@ -71,6 +79,7 @@ def parse(data: dict) -> Config:
         baudrate=_int(numato.get("baudrate", 115200), "numato.baudrate", 1200, 4_000_000),
         midi_port_name=str(midi.get("port_name", "FaderStart")),
         midi_channel=_int(midi.get("channel", 1), "midi.channel", 1, 16),
+        active_level=_level(data.get("active_level", "low")),
         polling_ms=_int(data.get("polling_ms", 30), "polling_ms", 5, 1000),
         debounce_ms=_int(data.get("debounce_ms", 80), "debounce_ms", 0, 2000),
         traktor_exe=str(traktor.get("exe", "")),
@@ -141,6 +150,7 @@ if __name__ == "__main__":
     print(f"Config OK ({default_config_path()})")
     print(f"  Numato: port={c.numato_port}, VID=0x{c.numato_vid:04X}")
     print(f"  MIDI: port „{c.midi_port_name}“, kanál {c.midi_channel}")
+    print(f"  Aktívna úroveň: {c.active_level}")
     print(f"  Polling {c.polling_ms} ms, debounce {c.debounce_ms} ms")
     for ch in c.channels:
         state = "zapnutý" if ch.enabled else "VYPNUTÝ"

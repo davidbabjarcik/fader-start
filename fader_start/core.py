@@ -163,6 +163,8 @@ class Runner(threading.Thread):
 
     # ---- spracovanie hrán ----------------------------------------------
     def _process(self, bits: list[int], now: float) -> None:
+        if self.cfg.active_level == "high":
+            bits = [1 - b for b in bits]  # ďalej platí vždy „0 = aktívne“
         self.last_bits = bits
         falls, changes = self._det.update(bits, now)
         if self.on_io:
