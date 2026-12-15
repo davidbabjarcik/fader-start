@@ -2,7 +2,7 @@
 
 Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/).
 
-## [Nevydané]
+## [0.1.1] – 2026-12-15
 
 ### Pridané
 - Voľba `active_level` (`"low"` / `"high"`) v `config.json` pre signály s aktívnou vysokou úrovňou.
