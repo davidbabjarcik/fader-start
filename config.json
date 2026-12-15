@@ -1,0 +1,23 @@
+{
+  "numato": {
+    "port": "auto",
+    "vid": "0x2A19",
+    "baudrate": 115200
+  },
+  "midi": {
+    "port_name": "FaderStart",
+    "channel": 1
+  },
+  "polling_ms": 30,
+  "debounce_ms": 80,
+  "traktor": {
+    "exe": "",
+    "start_delay_s": 3
+  },
+  "channels": [
+    { "name": "Kanál 1", "enabled": true, "deck": "A", "start_io": 0, "stop_io": 1, "midi_cc": 20 },
+    { "name": "Kanál 2", "enabled": true, "deck": "B", "start_io": 2, "stop_io": 3, "midi_cc": 21 },
+    { "name": "Kanál 3", "enabled": true, "deck": "C", "start_io": 4, "stop_io": 5, "midi_cc": 22 },
+    { "name": "Kanál 4", "enabled": true, "deck": "D", "start_io": 6, "stop_io": 7, "midi_cc": 23 }
+  ]
+}
