@@ -1,4 +1,4 @@
-﻿# Zmeny
+# Zmeny
 
 Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/).
 
