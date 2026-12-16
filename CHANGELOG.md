@@ -1,8 +1,8 @@
-# Zmeny
+﻿# Zmeny
 
 Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/).
 
-## [Nevydané]
+## [0.1.2] – 2026-12-16
 
 ### Pridané
 - V menu pri ikone prepínač „Fader start zapnutý“ (zaškrtávacie políčko nad „Koniec“): po vypnutí appka ďalej číta Numato, ale nič neposiela do Traktora. Ikona je vtedy sivá. Po reštarte appky je opäť zapnutý.
