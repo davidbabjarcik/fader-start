@@ -77,3 +77,15 @@ def test_active_high_inverts_signal():
     r._process(idle, 0.0)
     r._process([1] + [0] * 7, 0.1)           # IO0 -> aktívne = Deck A START
     assert r._midi.sent == [(20, CC_PLAY)]
+
+
+def test_disabled_ignores_edges_but_tracks_state():
+    r = make()
+    r._process(bits(), 0.0)
+    r.set_enabled(False)
+    r._process(bits(0), 0.1)                 # Deck A START počas vypnutia
+    assert r._midi.sent == [] and r.decks["A"] is False
+    r._process(bits(), 0.3)
+    r.set_enabled(True)
+    r._process(bits(0), 1.0)                 # po zapnutí už funguje
+    assert r._midi.sent == [(20, CC_PLAY)]

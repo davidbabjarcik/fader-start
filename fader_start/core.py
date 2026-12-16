@@ -42,6 +42,7 @@ class Runner(threading.Thread):
         self.on_change = on_change
 
         self.stop_evt = threading.Event()
+        self.enabled = True  # False = hrany sa čítajú, ale nič sa nespúšťa ani neposiela
         self.numato_ok = False
         self.numato_info = "nepripojené"
         self.midi_ok = False
@@ -81,6 +82,12 @@ class Runner(threading.Thread):
         if self._last_err.get(key) != text:
             self._last_err[key] = text
             self.log.warning(text)
+
+    def set_enabled(self, value: bool) -> None:
+        if value != self.enabled:
+            self.enabled = value
+            self.log.info("Fader start %s.", "ZAPNUTÝ" if value else "VYPNUTÝ (hrany sa ignorujú, do Traktora sa nič neposiela)")
+            self._changed()
 
     # ---- Numato ---------------------------------------------------------
     def _connect_numato(self) -> None:
@@ -173,6 +180,9 @@ class Runner(threading.Thread):
         if self.on_bits:
             self.on_bits(bits)
         for io in falls:
+            if not self.enabled:
+                self.log.debug("Fader start je vypnutý, hrana na IO%d sa ignoruje", io)
+                continue
             hit = self._io_map.get(io)
             if hit is None:
                 self.log.debug("Hrana na nepriradenom IO%d", io)

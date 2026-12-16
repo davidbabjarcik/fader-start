@@ -17,6 +17,7 @@ from .logsetup import get as get_log, log_path
 GREEN = (46, 158, 91, 255)
 ORANGE = (224, 160, 32, 255)
 RED = (208, 59, 59, 255)
+GRAY = (130, 130, 130, 255)
 
 
 def resource(rel: str) -> Path:
@@ -43,10 +44,13 @@ class TrayApp:
         self.log = get_log()
         self.runner: Runner | None = None
         self.icon: pystray.Icon | None = None
+        self.enabled = True  # zapnutie/vypnutie fader startu (pamätá sa aj po znovunačítaní configu)
 
     # ---- stav -----------------------------------------------------------
     def _color(self):
         r = self.runner
+        if not self.enabled:
+            return GRAY
         if r is None or not r.numato_ok:
             return RED
         if not r.midi_ok:
@@ -57,7 +61,7 @@ class TrayApp:
         r = self.runner
         if r is None:
             return "Fader Start"
-        parts = [f"Fader Start {__version__}", f"Numato: {'OK' if r.numato_ok else 'ODPOJENÉ'}",
+        parts = [f"Fader Start {__version__}" + ("" if self.enabled else "  – VYPNUTÝ"), f"Numato: {'OK' if r.numato_ok else 'ODPOJENÉ'}",
                  f"MIDI: {'OK' if r.midi_ok else 'ODPOJENÉ'}"]
         return "\n".join(parts)[:127]
 
@@ -93,6 +97,8 @@ class TrayApp:
             pystray.MenuItem("Upraviť config.json", self._open_config),
             pystray.MenuItem("Znovu načítať config", self._reload),
             pystray.Menu.SEPARATOR,
+            pystray.MenuItem(
+                "Fader start zapnutý (odškrtni = vypnúť)", self._toggle, checked=lambda _i: self.enabled),
             pystray.MenuItem("Made by Lampa for Radio9 2026", None, enabled=False),
             pystray.MenuItem(f"Koniec (Fader Start {__version__})", self._quit),
         ]
@@ -123,6 +129,12 @@ class TrayApp:
             self.icon.menu = self._menu()
         self._refresh()
 
+    def _toggle(self, *_):
+        self.enabled = not self.enabled
+        if self.runner is not None:
+            self.runner.set_enabled(self.enabled)
+        self._refresh()
+
     def _quit(self, *_):
         self._stop_runner()
         if self.icon:
@@ -131,6 +143,7 @@ class TrayApp:
     # ---- runner ---------------------------------------------------------
     def _start_runner(self) -> None:
         self.runner = Runner(self.cfg, send_midi=True, simulate=self.simulate, on_change=self._refresh)
+        self.runner.enabled = self.enabled
         self.runner.start()
 
     def _stop_runner(self) -> None:
