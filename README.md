@@ -185,6 +185,16 @@ Pomocné príkazy (v PowerShelli v `C:\FaderStart`):
 .\FaderStart-test.exe --midi-test A     # posiela Play/Pause pre deck A (na učenie v Traktore)
 ```
 
+### 4.4 Aktualizácia
+
+Pravý klik na ikonu pri hodinách → **Skontrolovať aktualizácie**. Ak je na GitHube novšia verzia, appka sa opýta, či ju má nainštalovať, stiahne ju, overí SHA-256, vymení `.exe` a reštartuje sa.
+
+- **Čo máš vidieť:** hlášku „Máš najnovšiu verziu“ alebo otázku „Je dostupná verzia …“.
+- `config.json` a log sa neprepisujú.
+- Počas reštartu fader start pár sekúnd nefunguje, preto to nerob počas vysielania.
+- Potrebný je internet. Appka sama od seba nič nekontroluje ani nesťahuje.
+- Z verzie 0.1.2 a staršej treba prejsť na 0.1.3 raz ručne (krok 4.3), tlačidlo v nich ešte nie je.
+
 ## 5. Traktor
 
 Názvy položiek sa môžu v rôznych verziách Traktora mierne líšiť.

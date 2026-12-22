@@ -6,8 +6,8 @@ import sys
 import time
 from pathlib import Path
 
-from . import __version__
-from .config import ConfigError, default_config_path, load
+from . import __version__, updater
+from .config import ConfigError, app_dir, default_config_path, load
 from .logsetup import setup as setup_log
 from .singleton import acquire, message_box
 
@@ -34,6 +34,18 @@ def _list_ports() -> int:
             print("  (žiadne – spusti loopMIDI a vytvor port)")
     except MidiError as e:
         print(f"  CHYBA: {e}")
+    return 0
+
+
+def _check_update() -> int:
+    from . import updater
+
+    try:
+        upd = updater.check(__version__)
+    except updater.UpdateError as e:
+        print(f"CHYBA: {e}")
+        return 1
+    print(f"Je dostupná verzia {upd.version} (máš {__version__})." if upd else f"Máš najnovšiu verziu ({__version__}).")
     return 0
 
 
@@ -75,12 +87,16 @@ def main(argv: list[str] | None = None, *, default_test: bool = False) -> int:
     ap.add_argument("--simulate", action="store_true", help="simulované Numato bez hardvéru")
     ap.add_argument("--midi-test", metavar="DECK", help="pošle PLAY/PAUSE pre deck (A–D), na učenie v Traktore")
     ap.add_argument("--list-ports", action="store_true", help="vypíše COM a MIDI porty")
+    ap.add_argument("--check-update", action="store_true", help="zistí, či je na GitHube novšia verzia (nič neinštaluje)")
     ap.add_argument("--config", metavar="CESTA", help="iný config.json")
     ap.add_argument("--version", action="version", version=f"Fader Start {__version__}")
     args = ap.parse_args(argv)
 
     if args.list_ports:
         return _list_ports()
+
+    if args.check_update:
+        return _check_update()
 
     cfg_path = Path(args.config) if args.config else default_config_path()
     try:
@@ -112,6 +128,8 @@ def main(argv: list[str] | None = None, *, default_test: bool = False) -> int:
 
     log = setup_log(console=False)
     log.info("=== Fader Start %s ===", __version__)
+    if getattr(sys, "frozen", False):
+        updater.cleanup(app_dir())
     from .tray import TrayApp
 
     TrayApp(cfg, simulate=args.simulate).run()

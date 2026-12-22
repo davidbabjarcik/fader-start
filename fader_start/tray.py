@@ -4,13 +4,15 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tempfile
+import threading
 from pathlib import Path
 
 import pystray
 from PIL import Image, ImageDraw
 
-from . import __version__
-from .config import Config, ConfigError, default_config_path, load
+from . import __version__, singleton, updater
+from .config import Config, ConfigError, app_dir, default_config_path, load
 from .core import Runner
 from .logsetup import get as get_log, log_path
 
@@ -44,6 +46,7 @@ class TrayApp:
         self.log = get_log()
         self.runner: Runner | None = None
         self.icon: pystray.Icon | None = None
+        self._updating = threading.Lock()
         self.enabled = True  # zapnutie/vypnutie fader startu (pamätá sa aj po znovunačítaní configu)
 
     # ---- stav -----------------------------------------------------------
@@ -96,6 +99,7 @@ class TrayApp:
             pystray.MenuItem("Otvoriť log", self._open_log),
             pystray.MenuItem("Upraviť config.json", self._open_config),
             pystray.MenuItem("Znovu načítať config", self._reload),
+            pystray.MenuItem("Skontrolovať aktualizácie", self._check_updates),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
                 "Fader start zapnutý (odškrtni = vypnúť)", self._toggle, checked=lambda _i: self.enabled),
@@ -134,6 +138,47 @@ class TrayApp:
         if self.runner is not None:
             self.runner.set_enabled(self.enabled)
         self._refresh()
+
+    # ---- aktualizácia ----------------------------------------------------
+    def _check_updates(self, *_):
+        # v samostatnom vlákne, aby menu počas sťahovania nezamrzlo
+        threading.Thread(target=self._update, name="updater", daemon=True).start()
+
+    def _update(self) -> None:
+        if not self._updating.acquire(blocking=False):
+            return
+        title = "Fader Start – aktualizácia"
+        try:
+            upd = updater.check(__version__)
+            if upd is None:
+                singleton.message_box(title, f"Máš najnovšiu verziu ({__version__}).", error=False)
+                return
+            if not getattr(sys, "frozen", False):
+                singleton.message_box(title, f"Je dostupná verzia {upd.version}. Zo zdrojákov ju stiahni cez git pull.", error=False)
+                return
+            if not singleton.ask(title, f"Je dostupná verzia {upd.version} (máš {__version__}).\n\n"
+                                 "Stiahnuť a nainštalovať? Appka sa reštartuje a fader start bude pár sekúnd "
+                                 "nefunkčný, preto to nerob počas vysielania.\nconfig.json ostane bez zmeny."):
+                return
+            self.log.info("Sťahujem verziu %s", upd.version)
+            if self.icon:
+                self.icon.notify(f"Sťahujem verziu {upd.version}…", title)
+            with tempfile.TemporaryDirectory(prefix="faderstart-") as tmp:
+                updater.install(updater.download(upd, Path(tmp)), app_dir())
+            self.log.info("Verzia %s nainštalovaná, reštartujem.", upd.version)
+            self._stop_runner()  # uvoľní COM a MIDI port pre novú verziu
+            singleton.release()
+            updater.restart(app_dir() / updater.MAIN_EXE)
+            if self.icon:
+                self.icon.stop()
+        except updater.UpdateError as e:
+            self.log.error("Aktualizácia zlyhala: %s", e)
+            singleton.message_box(title, str(e))
+        except Exception as e:
+            self.log.exception("Aktualizácia zlyhala")
+            singleton.message_box(title, f"Aktualizácia zlyhala: {e}\nSpusti appku znova.")
+        finally:
+            self._updating.release()
 
     def _quit(self, *_):
         self._stop_runner()

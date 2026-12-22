@@ -2,6 +2,12 @@
 
 Formát vychádza z [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/).
 
+## [0.1.3] – 2026-12-22
+
+### Pridané
+- „Skontrolovať aktualizácie“ v menu pri ikone: po potvrdení stiahne novšiu verziu z GitHub Releases, overí SHA-256, vymení súbory a reštartuje appku. `config.json` ostáva.
+- `FaderStart-test.exe --check-update`.
+
 ## [0.1.2] – 2026-12-16
 
 ### Pridané
